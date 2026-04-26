@@ -1,0 +1,25 @@
+import os
+from telegram import Update
+from telegram.ext import Application, CommandHandler, ContextTypes
+
+TOKEN = os.environ.get("TELEGRAM_TOKEN", "8539227026:AAFN9VEsGzkjQUIDjqkX8-_ufPPqBafQn6o")
+
+async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
+    await update.message.reply_text(
+        "🤖 Привет! Я бот ExtraVPN.\n"
+        "Скоро здесь будут продаваться ключи для VPN.\n"
+        "А пока — я просто отвечаю, значит всё работает!"
+    )
+
+async def help_command(update: Update, context: ContextTypes.DEFAULT_TYPE):
+    await update.message.reply_text("Напиши /start, чтобы проверить бота.")
+
+def main():
+    app = Application.builder().token(TOKEN).build()
+    app.add_handler(CommandHandler("start", start))
+    app.add_handler(CommandHandler("help", help_command))
+    print("🤖 Бот запущен и работает...")
+    app.run_polling()
+
+if name == "main":
+    main()
